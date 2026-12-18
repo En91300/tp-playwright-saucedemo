@@ -23,3 +23,5 @@ Fonctionnalité: Connexion à la boutique Swag Labs
       | mot de passe incorrect | standard_user   | incorrect    | Epic sadface: Username and password do not match any user in this service |
       | compte verrouillé      | locked_out_user | valide       | Epic sadface: Sorry, this user has been locked out.                       |
       | identifiant vide       |                 | vide         | Epic sadface: Username is required                                        |
+      | mot de passe vide      | standard_user   | vide         | Epic sadface: Password is required                                        |
+      
