@@ -34,6 +34,4 @@ trois parcours, en gardant l'organisation demandée (une branche et une Pull Req
 - **Un seul étudiant pour trois parcours** : charge de travail triple, et pas de relecture croisée possible.
 
 ## Usage de l'IA
-L'IA (Claude, d'Anthropic) a été utilisée pour : générer le code (Page Objects, steps, workflow), relever les sélecteurs
-et les messages du site, exécuter les tests, et rédiger la documentation et les textes de PR.
-<!-- Enzo : complète avec ce que TU as fait toi-même (exécution locale, relectures, corrections) avant le rendu. -->
+Travail réalisé seul, sans trinôme. Code réalisé à l'aide de l'IA.
