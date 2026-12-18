@@ -37,3 +37,5 @@ Fonctionnalité: Gestion du panier et tri du catalogue
       | tri                 | premier_produit                   | prix   |
       | Price (low to high) | Sauce Labs Onesie                 | $7.99  |
       | Name (Z to A)       | Test.allTheThings() T-Shirt (Red) | $15.99 |
+      | Price (high to low) | Sauce Labs Fleece Jacket          | $49.99 |
+      
