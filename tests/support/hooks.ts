@@ -6,6 +6,7 @@ import { BASE_URL, HEADED } from './config';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
 // Un site distant peut être lent : 30 s maximum par step.
 setDefaultTimeout(30_000);
@@ -19,6 +20,7 @@ export let page: Page;
 export let loginPage: LoginPage;
 export let inventoryPage: InventoryPage;
 export let cartPage: CartPage;
+export let checkoutPage: CheckoutPage;
 
 BeforeAll(async () => {
   browser = await chromium.launch({ headless: !HEADED });
@@ -33,6 +35,7 @@ Before(async () => {
   loginPage = new LoginPage(page);
   inventoryPage = new InventoryPage(page);
   cartPage = new CartPage(page);
+  checkoutPage = new CheckoutPage(page);
 });
 
 After(async function (scenario) {
