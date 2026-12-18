@@ -29,3 +29,5 @@ Fonctionnalité: Passer une commande
       | cas                  | prenom | nom    | code_postal | message                        |
       | code postal manquant | Jean   | Dupont |             | Error: Postal Code is required |
       | nom manquant         | Jean   |        | 75001       | Error: Last Name is required   |
+      | prénom manquant      |        | Dupont | 75001       | Error: First Name is required  |
+      
