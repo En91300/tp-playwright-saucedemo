@@ -1,0 +1,44 @@
+import { After, AfterAll, Before, BeforeAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
+import { Browser, BrowserContext, Page, chromium } from '@playwright/test';
+import * as fs from 'fs';
+import * as path from 'path';
+import { BASE_URL, HEADED } from './config';
+
+// Un site distant peut être lent : 30 s maximum par step.
+setDefaultTimeout(30_000);
+
+let browser: Browser;
+let context: BrowserContext;
+
+// Objets exportés : les steps les importent. Ils sont recréés avant CHAQUE scénario
+// (pas de --parallel : ces variables sont partagées par tous les fichiers de steps).
+export let page: Page;
+
+BeforeAll(async () => {
+  browser = await chromium.launch({ headless: !HEADED });
+});
+
+Before(async () => {
+  // Nouveau contexte = cookies et localStorage vides : le panier repart de zéro à chaque scénario.
+  context = await browser.newContext({ baseURL: BASE_URL });
+  page = await context.newPage();
+  await page.goto('/');
+
+  // Créer ici les Page Objects de chaque parcours (ex. loginPage = new LoginPage(page);)
+});
+
+After(async function (scenario) {
+  if (scenario.result?.status === Status.FAILED) {
+    const dir = 'test-results';
+    fs.mkdirSync(dir, { recursive: true });
+    const name = scenario.pickle.name.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+    const screenshot = await page.screenshot({ path: path.join(dir, `${name}.png`), fullPage: true });
+    // Capture jointe au rapport HTML Cucumber
+    this.attach(screenshot, 'image/png');
+  }
+  await context.close();
+});
+
+AfterAll(async () => {
+  await browser.close();
+});

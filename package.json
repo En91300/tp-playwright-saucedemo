@@ -1,0 +1,26 @@
+{
+  "name": "tp-playwright-saucedemo",
+  "version": "1.0.0",
+  "description": "TP Qualité logicielle J2 : tests BDD de SauceDemo avec Playwright, Page Objects et Cucumber",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js",
+    "test:bdd": "cucumber-js",
+    "test:headed": "cross-env HEADED=1 cucumber-js",
+    "test:parcours-1": "cucumber-js --tags @parcours-1",
+    "test:parcours-2": "cucumber-js --tags @parcours-2",
+    "test:parcours-3": "cucumber-js --tags @parcours-3",
+    "typecheck": "tsc --noEmit",
+    "codegen": "playwright codegen https://www.saucedemo.com/",
+    "report:summary": "node scripts/ci-summary.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "cross-env": "^10.0.0",
+    "dotenv": "^17.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
