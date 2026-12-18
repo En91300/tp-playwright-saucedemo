@@ -3,6 +3,8 @@ import { Browser, BrowserContext, Page, chromium } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
 import { BASE_URL, HEADED } from './config';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
 // Un site distant peut être lent : 30 s maximum par step.
 setDefaultTimeout(30_000);
@@ -13,6 +15,8 @@ let context: BrowserContext;
 // Objets exportés : les steps les importent. Ils sont recréés avant CHAQUE scénario
 // (pas de --parallel : ces variables sont partagées par tous les fichiers de steps).
 export let page: Page;
+export let loginPage: LoginPage;
+export let inventoryPage: InventoryPage;
 
 BeforeAll(async () => {
   browser = await chromium.launch({ headless: !HEADED });
@@ -24,7 +28,8 @@ Before(async () => {
   page = await context.newPage();
   await page.goto('/');
 
-  // Créer ici les Page Objects de chaque parcours (ex. loginPage = new LoginPage(page);)
+  loginPage = new LoginPage(page);
+  inventoryPage = new InventoryPage(page);
 });
 
 After(async function (scenario) {
